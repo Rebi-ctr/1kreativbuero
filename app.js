@@ -6,7 +6,7 @@
     stage.innerHTML = `<h3 class="feature-title">${escapeHTML(featuredProject.title)}</h3>${featuredProject.views.map((view, index) => `<button class="feature-card${index === 0 ? ' is-active' : ''}" type="button" aria-label="${escapeHTML(view.season)}bild in den Vordergrund holen" aria-pressed="${index === 0}">
         <span class="feature-sheet"><img src="${view.image}" srcset="${view.srcset}" sizes="(max-width: 700px) 78vw, (min-width: 1500px) 820px, 61vw" alt="${escapeHTML(view.alt)}" width="${view.width}" height="${view.height}" loading="lazy" decoding="async"></span>
       </button>`).join('')}
-      <a class="feature-open" data-project="${featuredProject.slug}" href="${projectURL(featuredProject)}" aria-label="Ab ins Projektbüro: Wiriehorn-Projekt im Detail">Ab ins Projektbüro <span aria-hidden="true">↗</span></a>`;
+      <a class="feature-open" data-project="${featuredProject.slug}" href="${projectURL(featuredProject)}" aria-label="Ab ins Projektbüro: Wiriehorn-Projekt im Detail">Ab ins Projektbüro</a>`;
 
     const cards = stage.querySelectorAll('.feature-card');
     const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -41,7 +41,7 @@
     list.innerHTML = projects.map((project) => `<a class="project-row" data-project="${project.slug}" href="${projectURL(project)}" aria-label="${escapeHTML(project.title)}: Projekt entdecken">
       <div><h3 class="project-row-title">${escapeHTML(project.title)}</h3>${project.category ? `<span class="project-row-label">${escapeHTML(project.category)}</span>` : ''}</div>
       <div class="project-row-image">${projectVisual(project)}</div>
-      <div class="project-row-type"><span class="meta">Projekt entdecken</span><span class="project-row-arrow" aria-hidden="true">↗</span></div>
+      <div class="project-row-type"><span class="meta">Projekt entdecken</span></div>
     </a>`).join('');
   }
 
@@ -78,14 +78,14 @@
     document.body.classList.add('project-story-page', 'rigi-page');
     container.innerHTML = `<article class="case-project" aria-labelledby="case-title">
       <section class="case-intro" aria-labelledby="case-title">
-        <div class="case-breadcrumb meta"><a href="/#projekte">← Zur Projektübersicht</a><span>${escapeHTML(project.title.toUpperCase())} / PROJEKTGESCHICHTE</span></div>
+        <div class="case-breadcrumb meta"><a href="/#projekte">Zur Projektübersicht</a><span>${escapeHTML(project.title.toUpperCase())} / PROJEKTGESCHICHTE</span></div>
         <h1 class="case-title" id="case-title">${headline.map(escapeHTML).join('<br>')}</h1>
         <div class="case-meta"><p>${escapeHTML(project.lead)}</p><div class="case-tags"><span class="meta">PROJEKT<br>${escapeHTML(project.title)}</span><span class="meta">LEISTUNGEN<br>${escapeHTML(project.category)}</span></div></div>
       </section>
       <figure class="case-hero">${projectVisual(project, true)}${project.coverCaption ? `<figcaption class="sr-only">${escapeHTML(project.coverCaption)}</figcaption>` : ''}</figure>
       <nav class="journey-nav" aria-label="Projektbereiche"><a href="#imagefilm"><span>01</span> Imagefilm</a><a href="#fotoshooting"><span>02</span> Fotoshooting</a></nav>
       ${renderProjectStory(project)}
-      <section class="journey-end"><span class="meta">AUS UNSEREM KREATIVBÜRO</span><h2>Noch mehr<br>zu entdecken.</h2><a class="text-link" data-project="${nextProject.slug}" href="${projectURL(nextProject)}">${escapeHTML(nextProject.title)} entdecken ↗</a><a class="text-link" href="/#projekte">Weitere Projekte entdecken ↗</a></section>
+      <section class="journey-end"><span class="meta">AUS UNSEREM KREATIVBÜRO</span><h2>Noch mehr<br>zu entdecken.</h2><a class="text-link" data-project="${nextProject.slug}" href="${projectURL(nextProject)}">${escapeHTML(nextProject.title)} entdecken </a><a class="text-link" href="/#projekte">Weitere Projekte entdecken </a></section>
       </article>`;
   }
 
@@ -100,7 +100,7 @@
     const project = projects.find((item) => item.slug === slug);
     if (!project) {
       document.title = 'Projekt nicht gefunden - 1Kreativbüro';
-      container.innerHTML = '<section class="case-not-found"><span class="meta">404 / PROJEKT</span><h1>Hier ist noch<br>Raum für Ideen.</h1><p>Dieses Projekt gibt es im Entwurf noch nicht.</p><a class="text-link" href="/#projekte">Zur Projektübersicht <span>↗</span></a></section>';
+      container.innerHTML = '<section class="case-not-found"><span class="meta">404 / PROJEKT</span><h1>Hier ist noch<br>Raum für Ideen.</h1><p>Dieses Projekt gibt es im Entwurf noch nicht.</p><a class="text-link" href="/#projekte">Zur Projektübersicht</a></section>';
       return;
     }
     if (project.film) {
@@ -113,13 +113,13 @@
     container.innerHTML = `
       <article class="case-project" aria-labelledby="case-title">
       <section class="case-intro" aria-labelledby="case-title">
-        <div class="case-breadcrumb meta"><a href="/#projekte">← Projektübersicht</a><span>${escapeHTML(project.title.toUpperCase())}</span></div>
+        <div class="case-breadcrumb meta"><a href="/#projekte">Projektübersicht</a><span>${escapeHTML(project.title.toUpperCase())}</span></div>
         <h1 class="case-title" id="case-title">${escapeHTML(project.title)}</h1>
         <div class="case-meta"><p>${escapeHTML(project.lead)}</p></div>
       </section>
       <figure class="case-hero${project.image ? '' : ' is-placeholder'}">${projectVisual(project, true)}</figure>
       ${renderProjectStory(project)}
-      <section class="case-next" aria-label="Nächstes Projekt"><a data-project="${nextProject.slug}" href="${projectURL(nextProject)}"><div><span class="meta">NÄCHSTES PROJEKT</span><h2>${escapeHTML(nextProject.title)}</h2><span class="text-link">Ab ins Projektbüro <span aria-hidden="true">↗</span></span></div><div class="case-next-visual">${projectVisual(nextProject)}</div></a></section>
+      <section class="case-next" aria-label="Nächstes Projekt"><a data-project="${nextProject.slug}" href="${projectURL(nextProject)}"><div><span class="meta">NÄCHSTES PROJEKT</span><h2>${escapeHTML(nextProject.title)}</h2><span class="text-link">Ab ins Projektbüro</span></div><div class="case-next-visual">${projectVisual(nextProject)}</div></a></section>
       </article>`;
   }
 
