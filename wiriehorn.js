@@ -76,7 +76,7 @@ function renderWiriehorn(container) {
   document.title = 'Wiriehorn – Eine Bergwelt wird interaktiv. — 1Kreativbüro';
   document.querySelector('meta[name="description"]').content = 'In zehn Schritten von der ersten Skizze zur interaktiven Wiriehorn-Erlebniskarte: Illustration, Sommer und Winter, Betriebsinformationen und 360°-Panoramen.';
   document.body.classList.add('project-story-page', 'wiriehorn-page');
-  container.innerHTML = `<section class="case-intro" aria-labelledby="case-title"><div class="case-breadcrumb meta"><a href="/#highlight">Zur Projektübersicht</a><span>WIRIEHORN / PROJEKTGESCHICHTE</span></div><h1 class="case-title" id="case-title">Ein Berg.<br>Eine Erlebniswelt.</h1><div class="case-meta"><p>Von der ersten Linie zur interaktiven Karte.<br>Das Wiriehorn entdecken – im Sommer und im Winter.</p><div class="case-tags"><span class="meta">PROJEKT<br>Wiriehorn</span><span class="meta">LEISTUNGEN<br>Konzept · Illustration · Digital</span></div></div></section><figure class="case-hero"><img data-case-cover="wiriehorn" src="assets/Wiriehorn_Sommer_Test.webp" srcset="${featuredProject.views[0].srcset}" sizes="100vw" decoding="async" alt="Die illustrierte Sommerwelt des Wiriehorns mit Bergen, Wegen und Angeboten" width="2464" height="1336" fetchpriority="high"></figure><nav class="journey-nav" aria-label="Projektschritte">${labels.map((label, i) => `<a href="#schritt-${twoDigits(i + 1)}"><span>${twoDigits(i + 1)}</span> ${label}</a>`).join('')}</nav><div class="journey">${wiriehornSteps.map((step, i) => `<section class="journey-step" id="schritt-${step.number}" aria-labelledby="step-title-${step.number}"><div class="journey-marker"><span>${step.number}</span><span class="meta">${labels[i]}</span></div><div class="journey-content"><div class="journey-copy"><h2 id="step-title-${step.number}">${escapeHTML(step.title)}</h2><p>${escapeHTML(step.text)}</p></div>${media[i]}</div></section>`).join('')}</div><section class="journey-end"><span class="meta">VOM GEDANKEN ZUM ERLEBNIS</span><h2>Jetzt selbst<br>auf Entdeckung gehen.</h2><a class="text-link" href="https://erlebniskarte.wiriehorn.ch/" target="_blank" rel="noopener">Zur Wiriehorn-Erlebniskarte </a><a class="text-link" href="https://wiriehorn.ch/de/planen/karte-uebersicht/" target="_blank" rel="noopener">Zur Kartenübersicht auf wiriehorn.ch </a><a class="text-link" href="/#projekte">Weitere Projekte entdecken </a></section>`;
+  container.innerHTML = `<section class="case-intro" aria-labelledby="case-title"><div class="case-breadcrumb meta"><a href="/#highlight">Zur Projektübersicht</a><span>WIRIEHORN / PROJEKTGESCHICHTE</span></div><h1 class="case-title" id="case-title">Ein Berg.<br>Eine Erlebniswelt.</h1><div class="case-meta"><p>Von der ersten Linie zur interaktiven Karte.<br>Das Wiriehorn entdecken – im Sommer und im Winter.</p><div class="case-tags"><span class="meta">PROJEKT<br>Wiriehorn</span><span class="meta">LEISTUNGEN<br>Konzept · Illustration · Digital</span></div></div></section><figure class="case-hero"><img data-case-cover="wiriehorn" src="assets/Wiriehorn_Sommer_Test.webp" srcset="${featuredProject.views[0].srcset}" sizes="100vw" decoding="async" alt="Die illustrierte Sommerwelt des Wiriehorns mit Bergen, Wegen und Angeboten" width="2464" height="1336" fetchpriority="high"></figure><nav class="journey-nav" aria-label="Projektschritte">${labels.map((label, i) => `<a href="#schritt-${twoDigits(i + 1)}"><span>${twoDigits(i + 1)}</span> ${label}</a>`).join('')}</nav><div class="journey">${wiriehornSteps.map((step, i) => `<section class="journey-step" id="schritt-${step.number}" aria-labelledby="step-title-${step.number}"><div class="journey-marker"><span>${step.number}</span><span class="meta">${labels[i]}</span></div><div class="journey-content"><div class="journey-copy"><h2 id="step-title-${step.number}">${escapeHTML(step.title)}</h2><p>${escapeHTML(step.text)}</p></div>${media[i]}</div></section>`).join('')}</div>${renderWiriehornFeedback()}<section class="journey-end"><span class="meta">VOM GEDANKEN ZUM ERLEBNIS</span><h2>Jetzt selbst<br>auf Entdeckung gehen.</h2><a class="text-link" href="https://erlebniskarte.wiriehorn.ch/" target="_blank" rel="noopener">Zur Wiriehorn-Erlebniskarte </a><a class="text-link" href="https://wiriehorn.ch/de/planen/karte-uebersicht/" target="_blank" rel="noopener">Zur Kartenübersicht auf wiriehorn.ch </a><a class="text-link" href="/#projekte">Weitere Projekte entdecken </a></section>`;
   document.querySelectorAll('.journey-embed-start').forEach((button) => {
     button.addEventListener('click', () => {
       const frame = document.createElement('iframe');
@@ -89,6 +89,7 @@ function renderWiriehorn(container) {
   });
   setupSeasonCompare();
   setupJourneyVideos();
+  setupWiriehornFeedback();
 }
 
 function setupSeasonCompare() {
@@ -158,4 +159,92 @@ function setupJourneyVideos() {
     document.addEventListener('visibilitychange', refresh);
     sync();
   });
+}
+// Text leicht redigiert; Abschnittswechsel an den Sprechpausen der Aufnahme.
+const wiriehornFeedback = [
+  [0, 'Als Geschäftsführer der Wiriehornbahnen ist es mir wichtig,'],
+  [4.1, 'unser gesamtes Angebot am Berg auf einer ansprechenden, interaktiven Karte darzustellen –'],
+  [10.24, 'für den Sommer, den Winter und so, dass sie auch auf dem Handy funktioniert.'],
+  [15.0, 'Gefunden habe ich ein junges und motiviertes Team,'],
+  [17.91, 'das auf persönliche Wünsche eingeht und vor allem eigene kreative Ideen einbringt.'],
+  [23.03, 'Die Zusammenarbeit ist äusserst unkompliziert und angenehm gewesen.'],
+  [27.33, 'Entstanden ist eine Karte, die lebt.'],
+  [29.81, 'Die Sesselbahn fährt, wenn sie in Betrieb ist,'],
+  [33.14, 'und unsere Gäste sehen auf einen Blick, was alles geöffnet ist.'],
+  [37.57, 'Ich kann das Team allen weiterempfehlen,'],
+  [39.96, 'die etwas Besonderes suchen'],
+  [42.91, 'und Wert auf eine persönliche Zusammenarbeit legen.'],
+];
+
+function renderWiriehornFeedback() {
+  return `<section class="customer-feedback section-pad" aria-labelledby="feedback-title">
+    <div class="voice-message">
+      <h2 id="feedback-title">So klingt Zusammenarbeit.</h2>
+      <p class="voice-credit"><strong>Elias Gemperli</strong><br>Geschäftsführer der Wiriehornbahnen</p>
+      <audio id="wiriehorn-feedback-audio" controls preload="none" aria-label="Kundenfeedback der Wiriehornbahnen">
+        <source src="assets/projects/wiriehorn/Rezension-Wiriehorn.mp3" type="audio/mpeg">
+      </audio>
+      <div class="voice-controls" hidden>
+        <button class="voice-play" type="button" aria-label="Feedback abspielen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="voice-play-icon" d="M8 5l11 7-11 7z"/><path class="voice-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        </button>
+        <input class="voice-progress" type="range" min="0" max="45.44" step="0.1" value="0" aria-label="Abspielposition in Sekunden" disabled>
+        <span class="voice-time" aria-hidden="true">0:00</span>
+      </div>
+      <p class="voice-caption" aria-hidden="true"></p>
+      <details><summary>Gesamtes Feedback mitlesen</summary><p>${wiriehornFeedback.map(cue => escapeHTML(cue[1])).join(' ')}</p></details>
+    </div>
+  </section>`;
+}
+
+function setupWiriehornFeedback() {
+  const audio = document.querySelector('#wiriehorn-feedback-audio');
+  const caption = document.querySelector('.voice-caption');
+  if (!audio || !caption) return;
+  const motion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const controls = document.querySelector('.voice-controls');
+  const play = controls?.querySelector?.('.voice-play');
+  const progressInput = controls?.querySelector?.('.voice-progress');
+  const clock = controls?.querySelector?.('.voice-time');
+  const sync = () => {
+    const time = Math.max(0, audio.currentTime || 0);
+    const index = Math.max(0, wiriehornFeedback.findIndex((cue, i) => time >= cue[0] && (i === wiriehornFeedback.length - 1 || time < wiriehornFeedback[i + 1][0])));
+    const [start, text] = wiriehornFeedback[index];
+    const end = wiriehornFeedback[index + 1]?.[0] || 45.44;
+    const words = text.split(/\s+/);
+    // Die letzten 15 % jedes Abschnitts bleiben zum Lesen stehen.
+    // Wortzeiten sind aus den Abschnittsmarken angenähert, keine Spracherkennung.
+    const progress = Math.min(1, Math.max(0, (time - start) / ((end - start) * .85)));
+    const count = motion?.matches ? words.length : Math.min(words.length, Math.floor(progress * words.length) + 1);
+    const visible = words.slice(0, count).join(' ');
+    const message = time === 0 && audio.paused ? 'Feedback anhören und mitlesen.' : visible;
+    if (caption.textContent !== message) caption.textContent = message;
+    if (play) {
+      const playing = !audio.paused && !audio.ended;
+      play.classList.toggle('is-playing', playing);
+      play.setAttribute('aria-label', playing ? 'Feedback pausieren' : 'Feedback abspielen');
+      progressInput.disabled = !Number.isFinite(audio.duration) || audio.duration <= 0;
+      if (!progressInput.disabled) progressInput.max = audio.duration;
+      progressInput.value = time;
+      const seconds = Math.floor(time);
+      clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    }
+  };
+  if (play) {
+    const restoreNativeControls = () => {
+      controls.hidden = true;
+      audio.hidden = false;
+    };
+    play.addEventListener('click', () => {
+      if (audio.paused || audio.ended) audio.play().catch(restoreNativeControls);
+      else audio.pause();
+    });
+    progressInput.addEventListener('input', () => { audio.currentTime = Number(progressInput.value); });
+    audio.addEventListener('error', restoreNativeControls);
+    audio.hidden = true;
+    controls.hidden = false;
+  }
+  ['timeupdate', 'seeking', 'seeked', 'loadedmetadata', 'ended', 'play', 'pause'].forEach(event => audio.addEventListener(event, sync));
+  motion?.addEventListener('change', sync);
+  sync();
 }
