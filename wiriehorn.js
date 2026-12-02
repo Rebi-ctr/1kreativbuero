@@ -188,7 +188,7 @@ function renderWiriehornFeedback() {
         <button class="voice-play" type="button" aria-label="Feedback abspielen">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="voice-play-icon" d="M8 5l11 7-11 7z"/><path class="voice-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
         </button>
-        <input class="voice-progress" type="range" min="0" max="45.44" step="0.1" value="0" aria-label="Abspielposition in Sekunden" disabled>
+        <div class="voice-wave"><span class="voice-wave-bars" aria-hidden="true"></span><input class="voice-progress" type="range" min="0" max="45.44" step="0.1" value="0" aria-label="Abspielposition in Sekunden" disabled></div>
         <span class="voice-time" aria-hidden="true">0:00</span>
       </div>
       <p class="voice-caption" aria-hidden="true"></p>
@@ -226,6 +226,8 @@ function setupWiriehornFeedback() {
       progressInput.disabled = !Number.isFinite(audio.duration) || audio.duration <= 0;
       if (!progressInput.disabled) progressInput.max = audio.duration;
       progressInput.value = time;
+      const played = progressInput.disabled ? 0 : Math.min(100, 100 * time / audio.duration);
+      progressInput.parentElement.style.setProperty('--played', played + '%');
       const seconds = Math.floor(time);
       clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
     }

@@ -648,7 +648,11 @@ html.is-creative-paused { overflow: hidden; scrollbar-gutter: stable; }
 .voice-play svg { width: 24px; height: 24px; fill: currentColor; }
 .voice-play .voice-pause-icon, .voice-play.is-playing .voice-play-icon { display: none; }
 .voice-play.is-playing .voice-pause-icon { display: initial; }
-.voice-progress { width: 100%; min-width: 0; margin: 0; accent-color: var(--pink); }
+.voice-wave { position: relative; height: 44px; min-width: 0; }
+.voice-wave-bars { position: absolute; inset: 0; background: linear-gradient(to right, var(--pink) var(--played, 0%), #625f60 var(--played, 0%)); -webkit-mask: url('assets/projects/wiriehorn/web/feedback-wave.svg') center / 100% 100% no-repeat; mask: url('assets/projects/wiriehorn/web/feedback-wave.svg') center / 100% 100% no-repeat; }
+.voice-progress { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.voice-wave:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (forced-colors: active) { .voice-progress { opacity: 1; } }
 .voice-time { font-size: 13px; font-variant-numeric: tabular-nums; }
 .voice-caption { min-height: 4.4em; margin: 0; border-inline-start: 3px solid var(--pink); padding-inline-start: 14px; font-size: clamp(17px, 2vw, 22px); line-height: 1.45; }
 .voice-message details { margin-top: 16px; border-top: 1px solid #cdcbc2; }
