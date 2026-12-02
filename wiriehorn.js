@@ -177,8 +177,8 @@ const wiriehornFeedback = [
 ];
 
 function renderWiriehornFeedback() {
-  return `<section class="customer-feedback section-pad" aria-labelledby="feedback-title">
-    <div class="voice-message">
+  return `<section class="customer-feedback journey-step" aria-labelledby="feedback-title">
+    <div class="voice-message journey-content">
       <h2 id="feedback-title">So klingt Zusammenarbeit.</h2>
       <p class="voice-credit"><strong>Elias Gemperli</strong><br>Geschäftsführer der Wiriehornbahnen</p>
       <audio id="wiriehorn-feedback-audio" controls preload="none" aria-label="Kundenfeedback der Wiriehornbahnen">
