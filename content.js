@@ -8,19 +8,19 @@ const studio = {
 
 const people = [
   {
-    number: '01', name: 'Beni', email: 'beni@1kreativbuero.ch', role: 'Film · Web · Fotografie · Produktion',
+    number: '01', name: 'Beni Zuberbühler', email: 'beni@1kreativbuero.ch', role: 'Film · Web · Fotografie · Produktion',
     strengths: ['Film', 'Web', 'Fotografie'],
     description: 'Ein Multitalent: Filmer, Webkönner, Fotograf und Produzent mit Event- und Agenturerfahrung. Zudem leidenschaftlicher Volleyballer.',
     image: 'assets/Beni-640.webp', srcset: 'assets/Beni-320.webp 320w, assets/Beni-640.webp 640w, assets/Beni-1028.webp 1028w', imageClass: 'portrait-beni', width: 1028, height: 1588,
   },
   {
-    number: '02', name: 'Rebecca', email: 'rebecca@1kreativbuero.ch', role: 'Gestaltung · Illustration · Web · Konzept',
+    number: '02', name: 'Rebecca Felix-Baumberger', email: 'rebecca@1kreativbuero.ch', role: 'Gestaltung · Illustration · Web · Konzept',
     strengths: ['Ideen', 'Konzept', 'Details'],
     description: 'Ein kreativer Kopf mit vielen Ideen. Gestalterin und Illustratorin mit einem Gespür für Web und einem Auge fürs Detail, die in Konzepten denkt, schöne Dinge liebt und von Neuem fasziniert ist.',
     image: 'assets/Rebecca-640.webp', srcset: 'assets/Rebecca-320.webp 320w, assets/Rebecca-640.webp 640w, assets/Rebecca-1026.webp 1026w', imageClass: 'portrait-rebecca', width: 1026, height: 1590,
   },
   {
-    number: '03', name: 'Mathis', email: 'mathis@1kreativbuero.ch', role: 'Film · FPV · Storytelling · Produktion',
+    number: '03', name: 'Mathis Tobler', email: 'mathis@1kreativbuero.ch', role: 'Film · FPV · Storytelling · Produktion',
     strengths: ['Film', 'FPV', 'Storytelling'],
     description: 'Ein Macher: Filmer, FPV-Pilot, Abenteurer, Storyteller und Produzent mit Eventerfahrung. Er liebt es, cinematische Aufnahmen einzufangen.',
     image: 'assets/Mathis-640.webp', srcset: 'assets/Mathis-320.webp 320w, assets/Mathis-640.webp 640w, assets/Mathis-1028.webp 1028w', imageClass: 'portrait-mathis', width: 1028, height: 1588,
