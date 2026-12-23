@@ -4,7 +4,7 @@
     const stage = $('#feature-stage');
     if (!stage) return;
     stage.innerHTML = `<h3 class="feature-title">${escapeHTML(featuredProject.title)}</h3>${featuredProject.views.map((view, index) => `<button class="feature-card${index === 0 ? ' is-active' : ''}" type="button" aria-label="${escapeHTML(view.season)}bild in den Vordergrund holen" aria-pressed="${index === 0}">
-        <span class="feature-sheet"><img src="${view.image}" srcset="${view.srcset}" sizes="(max-width: 700px) 78vw, (min-width: 1500px) 820px, 61vw" alt="${escapeHTML(view.alt)}" width="${view.width}" height="${view.height}" loading="lazy" decoding="async"></span>
+        <span class="feature-sheet"><img src="${view.image}" srcset="${view.srcset}" sizes="auto, (max-width: 700px) 71vw, min(61vw, 820px)" alt="${escapeHTML(view.alt)}" width="${view.width}" height="${view.height}" loading="lazy" decoding="async"></span>
       </button>`).join('')}
       <a class="feature-open" data-project="${featuredProject.slug}" href="${projectURL(featuredProject)}" aria-label="Ab ins Projektbüro: Wiriehorn-Projekt im Detail">Ab ins Projektbüro</a>`;
 

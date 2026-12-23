@@ -1,4 +1,4 @@
-// Nach Änderungen an projekt.html oder SEO-Daten ausführen: node scripts/build-seo.cjs
+// Nach Änderungen an HTML, CSS, JS, Bildern oder SEO-Daten ausführen: node scripts/build-seo.cjs
 // Metadaten stehen bereits in der HTTP-Antwort, auch für Vorschau-Bots ohne JavaScript.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,6 +13,24 @@ const pages = [
   { source: 'projekt.html', file: 'projekt-wiriehorn.html', url: '/projekte/wiriehorn', title: 'Wiriehorn – Eine Bergwelt wird interaktiv. — 1Kreativbüro', description: 'Von der ersten Skizze zur interaktiven Wiriehorn-Erlebniskarte: Illustration, Sommer und Winter, Betriebsinformationen und 360°-Panoramen.', image: 'wiriehorn', alt: 'Illustrierte Sommer-Erlebniskarte des Wiriehorns.' },
   { source: 'projekt.html', file: 'projekt-rigi.html', url: '/projekte/rigi', title: 'Rigi – Eventfilm & Fotoshooting — 1Kreativbüro', description: 'Rigi: Ein Eventfilm von unterwegs und neue Bilder für das Familienangebot in Rigi Kaltbad.', image: 'rigi', alt: 'Zwei Kinder klettern in einem Seilnetz, fotografiert durch eine runde Öffnung im Holzturm.' },
 ];
+// URLs nur bei geändertem Inhalt erneuern, zuerst Bildreferenzen, dann Scripts.
+const { createHash } = require('node:crypto');
+function version(file) {
+  return createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
+}
+const content = read('content.js');
+const updated = content.replace(/assets\/(?:Beni|Rebecca|Mathis|Wiriehorn_(?:Sommer|Winter)_Test)-\d+\.webp(?:\?v=\w+)?/g, url => {
+  const file = url.split('?')[0];
+  return file + '?v=' + version(file);
+});
+if (updated !== content) write('content.js', updated);
+for (const file of new Set([...pages.map(page => page.source), 'impressum.html', 'datenschutz.html'])) {
+  const html = read(file);
+  const versioned = html.replace(/((?:href|src)=")([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g,
+    (_, prefix, asset) => prefix + asset + '?v=' + version(asset) + '"');
+  if (versioned !== html) write(file, versioned);
+}
+
 for (const page of pages) {
   let html = read(page.source).replace(/\n  <!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)}</title>`)

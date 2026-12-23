@@ -138,7 +138,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--title-font); font-weight: 400; font-
 .project-row { display: grid; grid-template-columns: 1fr 2.25fr 1fr; gap: 25px; position: relative; align-items: start; padding: 26px 0; border-top: 1px solid #b7b9af; min-height: 250px; }
 .project-row:last-child { border-bottom: 1px solid #b7b9af; }
 .project-row-title { font-size: clamp(17px, 1.6vw, 25px); letter-spacing: -.04em; line-height: 1.1; font-weight: 400; margin: 0 0 12px; }
-.project-row-label { display: block; color: #74756b; font-family: var(--mono); font-size: 9px; }
+.project-row-label { display: block; color: #65665d; font-family: var(--mono); font-size: 9px; }
 .project-row-image { aspect-ratio: 1.86; overflow: hidden; background: #d5d7ce; }
 .project-row-image img { height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .project-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #dee0d6; color: var(--ink); text-align: center; }
@@ -519,7 +519,9 @@ button:not(.studio-title-label), .text-link, .feature-open, a[role="button"] { f
 }
 
 @media (max-width: 700px) {
-  .creative-title { visibility: hidden; }
+  /* Die H3 bleibt auch mobil vor den Namen im Lesefluss. */
+  .creative-title-fill { inset: auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .creative-title-outline { display: none; }
 }
 
 /* Kontaktbereich und Abschluss sind auf allen Seiten identisch. */
