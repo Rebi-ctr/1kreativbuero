@@ -1,0 +1,16 @@
+.legal-links { display:flex; justify-content:center; flex-wrap:wrap; gap:12px 26px; padding:18px var(--gutter) 28px; font-size:13px; }
+.legal-links button { color:inherit; background:none; font:inherit; padding:0; }
+.legal-links :is(a,button):hover { color:var(--pink); }
+.legal-copy { max-width:760px; margin:auto; padding:clamp(50px,8vw,110px) var(--gutter); line-height:1.65; overflow-wrap:anywhere; }
+.legal-copy h1 { font:400 clamp(32px,7vw,76px)/1.1 var(--title-font); margin-bottom:38px; }
+.legal-copy h2 { font:400 25px/1.2 var(--title-font); margin:36px 0 10px; }
+.legal-copy p { margin:0 0 14px; }
+.legal-copy a,.cookie-panel a,.privacy-note a { text-decoration:underline; text-underline-offset:3px; }
+.privacy-note { font-size:13px; }
+.cookie-panel { position:fixed; z-index:1000; bottom:max(14px,env(safe-area-inset-bottom)); left:14px; width:min(350px,100vw - 28px); max-height:85dvh; overflow:auto; padding:20px; background:var(--ink); color:var(--paper); border:1px solid #ffffff38; box-shadow:0 8px 35px #0003; border-radius:16px; }
+.cookie-panel h2 { font:400 22px/1.15 var(--title-font); letter-spacing:normal; }
+.cookie-panel p { font:400 14px/1.45 var(--title-font); margin:10px 0 16px; }
+.cookie-panel div { display:flex; gap:8px; flex-wrap:wrap; }
+.cookie-panel button { flex:1 1 115px; min-height:44px; border-radius:24px; padding:6px; color:var(--paper); border:1px solid var(--pink); background:transparent; font:400 14px var(--title-font); }
+.cookie-panel button:last-child { background:var(--pink); color:var(--ink); }
+.cookie-panel button:hover { background:var(--paper); color:var(--ink); }

@@ -55,7 +55,7 @@ test('HTML lädt lokale Assets und Scripts eindeutig in Abhängigkeitsreihenfolg
     if (file === 'projekt.html') assert(scripts.indexOf('wiriehorn.js') < scripts.indexOf('app.js'));
     for (const match of html.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g)) {
       if (/^(https?:|mailto:)/.test(match[1])) continue;
-      const files = { '/': 'index.html', '/kontakt': 'kontakt.html' };
+      const files = { '/': 'index.html', '/kontakt': 'kontakt.html', '/impressum': 'impressum.html', '/datenschutz': 'datenschutz.html' };
       assert(fs.existsSync(path.join(root, files[match[1]] || match[1].replace(/^\//, ''))), `Fehlende Datei: ${match[1]}`);
     }
   }

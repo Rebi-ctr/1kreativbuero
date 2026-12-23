@@ -8,7 +8,7 @@ const studio = {
 
 const people = [
   {
-    number: '01', name: 'Beni Zuberbühler', email: 'beni@1kreativbuero.ch', role: 'Film · Web · Fotografie · Produktion',
+    number: '01', name: 'Benjamin Zuberbühler', email: 'beni@1kreativbuero.ch', role: 'Film · Web · Fotografie · Produktion',
     strengths: ['Film', 'Web', 'Fotografie'],
     description: 'Ein Multitalent: Filmer, Webkönner, Fotograf und Produzent mit Event- und Agenturerfahrung. Zudem leidenschaftlicher Volleyballer.',
     image: 'assets/Beni-640.webp', srcset: 'assets/Beni-320.webp 320w, assets/Beni-640.webp 640w, assets/Beni-1028.webp 1028w', imageClass: 'portrait-beni', width: 1028, height: 1588,

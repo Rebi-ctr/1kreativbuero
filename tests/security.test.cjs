@@ -24,3 +24,15 @@ test('Ausgelieferte Apache-CSP erlaubt bestehende Inline-Scripts nur per passend
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /form-action 'self'/);
 });
+
+test('Alle Seiten laden Schriften lokal und Statistik nur über die Cookie-Auswahl', () => {
+  for (const page of ['index', 'kontakt', 'projekt', 'projekt-rigi', 'projekt-wiriehorn', 'impressum', 'datenschutz']) {
+    const html = fs.readFileSync(path.join(root, page + '.html'), 'utf8');
+    assert.doesNotMatch(html, /googletagmanager\.com|gtag\s*\(|fonts\.(googleapis|gstatic)\.com/, page);
+    assert.match(html, /href="assets\/fonts\/fonts.css"/);
+    assert.match(html, /src="consent.js"/);
+    assert.match(html, /data-cookies/);
+    assert.match(html, /href="\/impressum"/);
+    assert.match(html, /href="\/datenschutz"/);
+  }
+});

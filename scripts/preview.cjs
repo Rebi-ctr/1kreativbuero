@@ -7,6 +7,8 @@ const { securityHeaders } = require('./security.cjs');
 const root = path.resolve(__dirname, '..');
 const pages = new Map([
   ['/', 'index.html'],
+  ['/impressum', 'impressum.html'],
+  ['/datenschutz', 'datenschutz.html'],
   ['/kontakt', 'kontakt.html'],
   ['/projekte/wiriehorn', 'projekt-wiriehorn.html'],
   ['/projekte/rigi', 'projekt-rigi.html'],
@@ -43,7 +45,7 @@ function createPreviewServer() {
     if (generated) return redirect(`/projekte/${generated[1]}`);
     const slug = url.searchParams.get('projekt');
     if (url.pathname === '/projekt.html' && /^[a-z0-9-]+$/.test(slug || '')) return redirect(`/projekte/${slug}`);
-    if (/^\/(?:kontakt|projekte\/[a-z0-9-]+)\/$/.test(url.pathname)) return redirect(`${url.pathname.slice(0, -1)}${url.search}`);
+    if (/^\/(?:impressum|datenschutz|kontakt|projekte\/[a-z0-9-]+)\/$/.test(url.pathname)) return redirect(`${url.pathname.slice(0, -1)}${url.search}`);
 
     let relative;
     try { relative = pages.get(url.pathname) || decodeURIComponent(url.pathname).slice(1); }

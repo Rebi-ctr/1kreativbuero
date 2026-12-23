@@ -6,15 +6,6 @@
   <meta name="description" content="Vom ersten Gedanken zum fertigen Projekt. Ein Einblick in die Entstehung bei 1Kreativbüro.">
   <meta name="theme-color" content="#f0efe9">
   <title>Projekt — 1Kreativbüro</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJLJV97510"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){window.dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DJLJV97510');
-</script>
   <script>
     // Relative Ressourcen funktionieren sowohl direkt als Datei als auch unter /projekte/….
     if (/\/projekte\/[a-z0-9-]+\/?$/.test(window.location.pathname)) {
@@ -24,14 +15,14 @@
     }
   </script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300&amp;family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261202">
   <!-- Gemeinsame Helfer und Daten vor den Seiten-Scripts laden. -->
-  <script defer src="navigation.js?v=1"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="privacy.css">
+  <script defer src="navigation.js?v=2"></script>
+  <script defer src="consent.js"></script>
   <script defer src="shared.js?v=47"></script>
-  <script defer src="content.js?v=69"></script>
+  <script defer src="content.js?v=71"></script>
   <script defer src="wiriehorn.js?v=20261203"></script>
   <script defer src="app.js?v=20261115"></script>
   <script defer src="background-motion.js?v=71"></script>
@@ -52,6 +43,11 @@
       <div class="contact-bottom"><p>Wir geben deiner Idee Raum.<br>Lass uns gemeinsam weiterdenken.</p><div id="contact-action"><a class="contact-placeholder" href="/kontakt#kontaktformular">Melde dich bei uns</a><a class="meta" href="mailto:team@1kreativbuero.ch" data-studio-email data-email-address>team@1kreativbuero.ch</a></div></div>
     </section>
   <div class="footer-bottom"><a class="wordmark navbar-logo" href="/" aria-label="1Kreativbüro Startseite"><img src="assets/LogoNavbar.svg?v=3" alt="1Kreativbüro" width="842" height="113" loading="lazy"></a><span class="meta">Drei Köpfe. Ein Büro.</span><div class="footer-actions"><button class="creative-pause-trigger meta" type="button" data-creative-pause aria-haspopup="dialog" hidden>Kreative Pause</button><a href="#inhalt" class="meta">Nach oben </a></div></div>
+  <div class="legal-links">
+    <a href="/impressum">Impressum</a>
+    <a href="/datenschutz">Datenschutz</a>
+    <button type="button" data-cookies hidden>Cookie-Einstellungen</button>
+  </div>
   </footer>
   <noscript><p class="noscript-note">Bitte JavaScript aktivieren, um die Projektvorlage anzuzeigen. <a href="/#projekte">Zurück zur Übersicht</a></p></noscript>
 </body>
