@@ -40,7 +40,7 @@ function createPreviewServer() {
       return;
     }
     if (url.pathname === '/index.html') return redirect(`/${url.search}`);
-    if (url.pathname === '/kontakt.html') return redirect(`/kontakt${url.search}`);
+    if (/^\/(?:kontakt|impressum|datenschutz)\.html$/.test(url.pathname)) return redirect(url.pathname.slice(0, -5) + url.search);
     const generated = url.pathname.match(/^\/projekt-(wiriehorn|rigi)\.html$/);
     if (generated) return redirect(`/projekte/${generated[1]}`);
     const slug = url.searchParams.get('projekt');

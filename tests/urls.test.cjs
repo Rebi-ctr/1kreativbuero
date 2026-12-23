@@ -65,6 +65,7 @@ test('HTTP-Anfragen für saubere URLs, Weiterleitungen und lokale Ressourcen wer
 
   for (const [address, destination] of [
     ['/index.html', '/'], ['/index.html?utm_source=test', '/?utm_source=test'],
+    ['/impressum.html', '/impressum'], ['/datenschutz.html?ref=test', '/datenschutz?ref=test'],
     ['/kontakt.html', '/kontakt'], ['/kontakt.html?utm_source=test', '/kontakt?utm_source=test'],
     ['/projekt.html?projekt=wiriehorn', '/projekte/wiriehorn'],
     ['/projekt.html?utm_source=test&projekt=rigi', '/projekte/rigi'],
