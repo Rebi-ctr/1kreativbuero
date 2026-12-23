@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1] / 'assets'
-for name, widths in [('Background.png', [3072]), ('Beni.png', [320, 640, 1028]),
+for name, widths in [('Background.png', [1600, 3072]), ('Mobile_backround.png', [800, 1300]), ('Beni.png', [320, 640, 1028]),
                      ('Rebecca.png', [320, 640, 1026]), ('Mathis.png', [320, 640, 1028]),
                      ('Wiriehorn_Sommer_Test.webp', [800, 1600]),
                      ('Wiriehorn_Winter_Test.webp', [800, 1600])]:

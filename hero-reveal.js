@@ -254,10 +254,9 @@
     const mask = stage.querySelector('#hero-reveal-mask');
     mask.setAttribute('width', width);
     mask.querySelector('rect').setAttribute('width', width);
-    const images = stage.querySelectorAll('image');
-    images[0].setAttribute('href', compact ? 'assets/Mobile_backround.png' : 'assets/Background.png');
-    images[1].setAttribute('href', compact ? 'assets/Mobile_LogoHeroOverlay.svg' : 'assets/LogoHeroOverlay.svg');
-    images.forEach(image => image.setAttribute('width', width));
+    const overlay = stage.querySelector('image');
+    overlay.setAttribute('href', compact ? 'assets/Mobile_LogoHeroOverlay.svg' : 'assets/LogoHeroOverlay.svg');
+    overlay.setAttribute('width', width);
     const layout = compact ? [
       { x: 175, y: 315, rx: 95, ry: 76, angle: -15 },
       { x: 445, y: 405, rx: 78, ry: 96, angle: 18 },

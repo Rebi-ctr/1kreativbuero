@@ -20,15 +20,16 @@ function createHero(compact = false) {
     };
   }
   const handles = [element(), element(), element()], masks = [element(), element(), element()];
-  const mask = element(), rect = element(), images = [element(), element()];
+  const mask = element(), rect = element(), overlay = element();
   mask.querySelector = () => rect;
   const stage = element();
   stage.querySelector = selector => {
+    if (selector === 'image') return overlay;
     if (selector === '#hero-reveal-mask') return mask;
     if (selector === '#reveal-description') return element();
     return (selector.includes('hole') ? masks : handles)[Number(selector.match(/"(\d)"/)[1])];
   };
-  stage.querySelectorAll = () => images;
+
   stage.getScreenCTM = () => ({ inverse() { return {}; } });
   const window = element();
   let frame;

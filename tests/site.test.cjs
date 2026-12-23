@@ -187,6 +187,7 @@ test('Kontaktseite zeigt nur den kleinen Footer, andere Seiten den Kontaktbereic
 test('Projektpfade liefern ohne Query denselben Inhalt wie bisherige Projektlinks', () => {
   for (const slug of ['wiriehorn', 'rigi']) {
     const clean = renderProject(slug);
+    assert.match(clean.html, /class="case-breadcrumb meta"><a href="\/#projekte">/);
     const legacy = renderProject(slug, `https://1kreativbuero.ch/projekt.html?projekt=${slug}`);
     assert.equal(clean.html, legacy.html);
     assert.equal(renderProject(slug, `https://1kreativbuero.ch/projekte/${slug}/`).html, clean.html);

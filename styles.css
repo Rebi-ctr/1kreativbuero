@@ -2,7 +2,7 @@
 
 :root { --ink: #111110; --pink: #e890b8; --paper: #f0efe9; --muted: #a0a09a; --line: #cdcdc5; --dark-line: #3b3b37; --gutter: clamp(22px, 4vw, 80px); --title-font: "Sansation", sans-serif; --sans: 'Inter', sans-serif; --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+html { --anchor-offset: 92px; scroll-behavior: smooth; scroll-padding-top: var(--anchor-offset); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-optical-sizing: auto; font-weight: 100; font-style: normal; -webkit-font-smoothing: antialiased; }
 body, h1, h2, h3, p, figure { margin: 0; }
 /* Nur während einer Mausspur ersetzt die Farbtextur kurz die nativen Flächen. */
@@ -61,7 +61,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--title-font); font-weight: 400; font-
 .feature-open { position: absolute; bottom: 38px; right: 36px; z-index: 5; display: inline-flex; align-items: center; gap: 22px; padding: 14px 18px; border-radius: 30px; background: var(--paper); color: var(--ink); font-size: 12px; transition: background .2s, transform .2s; }
 .feature-open span { font-size: 20px; }
 .feature-open:hover { background: #fff; transform: translateY(-3px); }
-.about { color: var(--paper); background: var(--ink); }
+.about { scroll-margin-top: calc(-1 * var(--anchor-offset)); color: var(--paper); background: var(--ink); }
 .about.section-pad { --about-title-size: clamp(30px, 9vw, 136px); --studio-breathing: clamp(32px, 4vw, 64px); --studio-lead: clamp(60px, 8vw, 120px); padding-top: 0; padding-bottom: 144px; }
 .draft-tag { font-family: var(--mono); font-size: 10px; color: #a4a49d; border: 1px solid #50504b; border-radius: 20px; padding: 4px 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -211,7 +211,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--title-font); font-weight: 400; font-
   .project-row { grid-template-columns: 1fr 2.5fr .8fr; min-height: 210px; }
 }
 @media (max-width: 700px) {
-  html { scroll-padding-top: 20px; }
+  html { --anchor-offset: 20px; }
   .site-header { padding-top: 20px; padding-bottom: 20px; gap: 15px; flex-wrap: wrap; }
   .header-note { display: none; }
   .site-header nav { font-size: 11px; gap: 16px; }
@@ -231,8 +231,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--title-font); font-weight: 400; font-
   .featured .section-heading { grid-template-columns: 1fr; gap: 24px; margin: 0 0 36px; }
   .featured .section-heading h2 { font-size: clamp(36px, 10vw, 64px); }
   .featured .section-heading p { font-size: 13px; margin-top: 0; }
-  .feature-stage { height: clamp(340px, 76vw, 460px); }
-  .feature-card { top: 43%; width: 78%; }
+  .feature-stage { height: clamp(340px, 88vw, 520px); }
+  .feature-card { --lift-x: 0px; top: 37%; width: 71%; transform: translate(-62%, -50%) rotate(-3deg); }
+  .feature-card:nth-of-type(2) { --lift-x: 0px; transform: translate(-38%, -50%) rotate(3deg); }
   .feature-title { font-size: clamp(43px, 11vw, 76px); bottom: 86px; left: 24px; -webkit-text-stroke-width: 1px; }
   .feature-open { bottom: 24px; right: 24px; padding: 10px 14px; gap: 16px; font-size: 11px; }
   .about.section-pad { --studio-breathing: 32px; --studio-lead: 64px; padding-top: 0; padding-bottom: 96px; }
@@ -311,8 +312,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--title-font); font-weight: 400; font-
 
 /* Beide Bilder teilen dieselbe Bildfläche; nur das obere Bild wird ausgestanzt. */
 .hero.hero { background: #000; }
-.hero-composition.hero-reveal { width: calc(100% + 2 * var(--gutter)); min-height: 0; height: auto; aspect-ratio: 1474.02 / 680.31; flex-shrink: 0; margin: auto calc(-1 * var(--gutter)); background: #000; }
-.hero-reveal-stage { display: block; width: 100%; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.hero-composition.hero-reveal { position: relative; width: calc(100% + 2 * var(--gutter)); min-height: 0; height: auto; aspect-ratio: 1474.02 / 680.31; flex-shrink: 0; margin: auto calc(-1 * var(--gutter)); background: #000; }
+.hero-background, .hero-background img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-reveal-stage { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .hero-reveal-handle { fill: transparent; stroke: #eee; stroke-width: 1.25; vector-effect: non-scaling-stroke; cursor: grab; touch-action: none; outline: none; }
 .hero-reveal-handle:active, .hero-reveal-handle.is-dragging { cursor: grabbing; }
 .hero-reveal-handle:focus-visible { stroke: #e6ff72; stroke-width: 2.5; }
